@@ -1,0 +1,230 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  --font-body: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-pixel: var(--font-pixelify);
+  --font-pixel-small: var(--font-tiny5);
+}
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body);
+}
+
+
+@layer utilities {
+  /* Scrollbar width */
+  .scrollbar-custom::-webkit-scrollbar {
+    width: 16px;
+  }
+
+  /* Track */
+  .scrollbar-custom::-webkit-scrollbar-track {
+    background: #054773;
+  }
+
+  /* Thumb */
+  .scrollbar-custom::-webkit-scrollbar-thumb {
+    background: #4D7FC7;
+    border: 2px solid #054773;
+  }
+
+  /* Scrollbar buttons */
+  .scrollbar-custom::-webkit-scrollbar-button {
+    display: block;
+    height: 16px;
+    background: #4D7FC7;
+    border: 2px solid #BFD9FF;
+  }
+
+  .scrollbar-custom::-webkit-scrollbar-button:hover {
+    background: #5A8ED9;
+  }
+
+
+
+@keyframes moonGlow {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 3px #FFD66B);
+  }
+
+  50% {
+    filter: drop-shadow(0 0 8px #FFD66B);
+  }
+}
+
+.moonGlow {
+  animation: moonGlow 3s ease-in-out infinite;
+}
+
+
+
+@keyframes twinkle {
+  0%, 100% {
+    opacity: 0.4;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+.star {
+  display: inline-block;
+  animation: twinkle 2.5s ease-in-out infinite;
+}
+
+
+
+@keyframes twinkle {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 3px #FFD66B);
+  }
+
+   0%,
+  100% {
+    opacity: 0.5;
+    transform: scale(1);
+  }
+
+  50% {
+    filter: drop-shadow(0 0 8px #FFD66B);
+  }
+
+    50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+.stars {
+    display: inline-block;
+  animation: twinkle 2.5s ease-in-out infinite;
+}
+
+
+@keyframes catBounce {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+
+  50% {
+    transform: rotate(3deg);
+  }
+}
+
+.cat {
+  display: inline-block;
+  animation: catBounce 3s ease-in-out infinite;
+  transform-origin: center bottom;
+}
+
+
+.equalizer {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 8px;
+  height: 24px;
+}
+
+.equalizer span {
+  width: 4px;
+  height: 5px;
+  background: #F2C14E; /* Gold */
+  animation: equalizer 1s ease-in-out infinite;
+}
+
+
+.equalizer.paused span {
+  animation-play-state: paused;
+  height: 5px;
+}
+
+/* Give each bar a different timing */
+.equalizer span:nth-child(1) {
+  animation-delay: 0s;
+}
+
+.equalizer span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.equalizer span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+.equalizer span:nth-child(4) {
+  animation-delay: 0.1s;
+}
+
+.equalizer span:nth-child(5) {
+  animation-delay: 0.3s;
+}
+
+
+@keyframes equalizer {
+  0%, 100% {
+    height: 6px;
+  }
+
+  25% {
+    height: 18px;
+  }
+
+  50% {
+    height: 10px;
+  }
+
+  75% {
+    height: 22px;
+  }
+}
+
+span title{
+  font-size: 11px;
+  color: #054773;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+.marquee {
+  display: inline-block;
+  animation: marquee 15s linear infinite;
+  display: flex;
+  display: flex-row;
+  gap: 10px;
+}
+
+}
+
+
+
+
