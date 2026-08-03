@@ -41,20 +41,22 @@ export default function MiddleSection() {
     };
 
     return (
-        <div className="flex flex-col gap-[12px]">
+        <div className="flex flex-col gap-3 overflow-hidden h-[90vh]                    
+      overflow-x-auto [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]">
+
             {/* Middle Container */}
-            <div className="h-[60vh] w-[900px] bg-[#BFD9FF] overflow-hidden">
+            <div className="h-120 w-225 bg-[#BFD9FF] overflow-hidden">
 
                 {/* Tab Header */}
-                <div className="w-[99%] h-[25px] bg-blue-400 flex flex-row mx-1 my-1 items-center px-2 text-black border-1 border-blue-400 rounded-[2px] justify-between">
-                    <div className="flex flex-row gap-[5px]">
+                <div className="w-[99%] h-6.25 bg-blue-400 flex flex-row mx-1 my-1 items-center px-2 text-black border-1 border-blue-400 rounded-[2px] justify-between">
+                    <div className="flex flex-row gap-1.25">
                         <BiUser className="text-[#E2B84B]" />
                         <h3 className={`text-white font-semibold text-[12px] ${silkscreen.className}`}>Welcome.txt</h3>
                     </div>
                     <TabButtons />
                 </div>
 
-                <div className="bg-[#102A43] m-1 flex flex-row h-[40vh]">
+                <div className="bg-[#102A43] m-1 flex flex-row h-[65%]">
 
                     {/* Text */}
                     <div className="flex flex-col w-[70%] px-6">
@@ -65,23 +67,24 @@ export default function MiddleSection() {
                             </div>
                         </h3>
 
-                        <div className={`py-3 text-[#E2B84B] flex flex-col text-[18px] w-[400px] ${Patrick.className}`}>
+                        <div className={`py-3 text-[#E2B84B] flex flex-col text-[18px] w-100 ${Patrick.className}`}>
                             <p> Hello, little traveller! </p>
                             <p> Welcome to my little corner on the web. This is my space where I share intereting things about me.
                             </p>
                         </div>
 
-                        <div className="flex flex-col gap-2 w-[280px]">
+                        <div className="flex flex-col w-70">
 
                             <div className="flex flex-col gap-2 py-3">
                                 <p className={`text-[#FFD76A] text-sm ${Patrick.className}`}> This site is best viewed with</p>
 
-                                <div className="flex flex-row w-[600px] gap-2">
+                                <div className="flex flex-row w-150 gap-2">
 
                                     <Button />
                                     <h3 className="mx-[30%] text-2xl moonGlow">✨</h3>
                                 </div>
                             </div>
+
 
                             <p className={`text-[#FFD76A] text-[15px] ${Patrick.className}`}>Grab a drink, stay a while,
                                 and enjoy your visit! 🥂
@@ -101,6 +104,9 @@ export default function MiddleSection() {
                         />
                     </div>
                 </div>
+
+
+                {/* Second half */}
 
                 {/* Tab Header */}
                 <div className="w-[99%] h-[25px] bg-blue-400 flex flex-row mx-1 my-1 items-center px-2 text-black border-1 border-blue-400 rounded-[2px] justify-between">
@@ -156,17 +162,22 @@ export default function MiddleSection() {
 
 
 
+
+
             {/* underneath Tabs */}
-            <div className="flex flex-row justify-between">
-                {/* Container */}
-                <div className="h-[24vh] w-[425px] bg-[#BFD9FF]">
+            <div className="flex flex-row gap-3">
+
+                {/* Blog Container */}
+                <div className="md:h-43.5 lg:h-50 w-111 bg-[#BFD9FF]">
+
                     {/* Tab Header */}
-                    <div className="w-[98%] h-[25px] bg-blue-400 flex flex-row mx-1 my-1 items-center px-2 text-black border-1 border-blue-400 rounded-[2px] justify-between">
-                        <div className="flex flex-row gap-[5px]">
+                    <div className="w-[98%] h-6.25 bg-blue-400 flex flex-row mx-1 my-1 items-center px-2 text-black border border-blue-400 rounded-xs justify-between">
+                        <div className="flex flex-row gap-1.25">
                             <h3 className={`text-white font-semibold text-[12px] ${silkscreen.className}`}>Latest Blog</h3>
                         </div>
                         <TabButtons />
                     </div>
+
 
                     <div className="flex flex-row gap-4">
 
@@ -179,7 +190,7 @@ export default function MiddleSection() {
                             />
                         </div>
 
-                        <div className={`flex flex-col pt-2 w-[210px] ${Patrick.className}`}>
+                        <div className={`flex flex-col pt-2 w-52.5 ${Patrick.className}`}>
                             <h3 className={`text-[20px] font-bold text-[#0c3479] ${vt323.className}`}>My Old GBA SP!</h3>
                             <p className="text-[12px] font-semibold text-[#010c1e] leading-5">
                                 I finally got my GBA SP working after a long time of just keeping it in draw.
@@ -190,21 +201,19 @@ export default function MiddleSection() {
                             <Link href="/" className="text-[#E2B84B] text-sm font-semibold flex flex-row items-center gap-1 underline"> <MdOutlineKeyboardDoubleArrowRight /> Learn More...</Link>
                         </div>
                     </div>
+
+
                 </div>
 
 
-                <div className="flex flex-col items-center justify-evenly">
-                    <h3 className="mx-[30%] text-2xl stars">✨</h3>
-                    <h3 className="mx-[30%] text-2xl stars">✨</h3>
-                    <h3 className="mx-[30%] text-2xl stars">✨</h3>
-                </div>
 
 
-                {/* Container */}
-                <div className="h-[24vh] w-[425px] bg-[#BFD9FF]">
+
+                {/* Projects Container */}
+                <div className="md:h-43.5 lg:h-50 w-111 bg-[#BFD9FF] flex flex-col gap-3">
                     {/* Tab Header */}
-                    <div className="w-[98%] h-[25px] bg-blue-400 flex flex-row mx-1 my-1 items-center px-2 text-black border-1 border-blue-400 rounded-[2px] justify-between">
-                        <div className="flex flex-row gap-[5px]">
+                    <div className="w-[98%] h-6.25 bg-blue-400 flex flex-row mx-1 my-1 items-center px-2 text-black border border-blue-400 rounded-xs justify-between">
+                        <div className="flex flex-row gap-1.25">
                             <h3 className={`text-white font-semibold text-[12px] ${silkscreen.className}`}>Projects</h3>
                         </div>
                         <TabButtons />
@@ -213,8 +222,8 @@ export default function MiddleSection() {
                     <div className="flex flex-row justify-around gap-3">
 
                         {/* main Container */}
-                        <div className="relative group w-[100px] h-[120px] 
-                        overflow-hidden rounded-[4px] bg-[#ffffff] h-[120px] w-[100px] 
+                        <div className="relative group w-25 h-30
+                        overflow-hidden rounded-sm bg-[#ffffff] h-30 
                         mt-2 shadow-[5px_5px_0px_0px_rgba(0,0,0,1)] shadow-[#5495f1] cursor-pointer">
 
                             {/* Image */}
@@ -239,7 +248,7 @@ export default function MiddleSection() {
                                 <h3 className="font-bold mb-1">Writing</h3>
 
                                 <p>
-                                     A full package of all my writings.
+                                    A full package of all my writings.
                                 </p>
                             </div>
 
@@ -247,8 +256,8 @@ export default function MiddleSection() {
 
 
                         {/* main Container */}
-                        <div className="relative group w-[100px] h-[120px] 
-                        overflow-hidden rounded-[4px] bg-[#ffffff] h-[120px] w-[100px] 
+                        <div className="relative group w-25 h-30
+                        overflow-hidden rounded-sm bg-[#ffffff] h-30 
                         mt-2 shadow-[5px_5px_0px_0px_rgba(0,0,0,1)] shadow-[#5495f1] cursor-pointer">
 
                             {/* Image */}

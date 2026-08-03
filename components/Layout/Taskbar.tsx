@@ -149,7 +149,7 @@ export default function Taskbar() {
 
                                 style={{ backgroundColor: button.colour }}
 
-                                className="px-3 py-[6px] border-2 border-t-white border-l-white border-r-gray-700 border-b-gray-700 
+                                className="px-3 py-1.5 border-3 border-t-white border-l-white border-r-gray-700 border-b-gray-700 
                             active:border-t-gray-700 active:border-l-gray-700 active:border-r-white active:border-b-white 
                              flex flex-row items-center gap-2 text-black cursor-pointer">
 
@@ -180,7 +180,7 @@ export default function Taskbar() {
 
 
                             <div className="flex flex-row">
-                                <div className="bg-blue-400 w-[70px] p-3 h-70 flex items-center justify-center overflow-hidden">
+                                <div className="bg-blue-400 w-17.5 p-3 h-70 flex items-center justify-center overflow-hidden">
                                     <div className="flex flex-col items-center gap-1 rotate-90 whitespace-nowrap">
                                         <h3 className="text-[14px] font-bold text-[#f3c44d] uppercase">
                                             TanLifeTab
@@ -204,7 +204,7 @@ export default function Taskbar() {
 
                                                 href={links.href}
 
-                                                className="flex h-[35px] w-[120px] items-center 
+                                                className="flex h-[35px] w-30 items-center 
                                                 text-center text-white font-bold text-[12px] border-2 border-t-white border-l-white border-r-gray-700 border-b-gray-700 
                             active:border-t-gray-700 active:border-l-gray-700 active:border-r-white active:border-b-white 
                              flex flex-row items-center hover:bg-[#7aaaed] hover:border-[#BFD9FF] cursor-pointer">

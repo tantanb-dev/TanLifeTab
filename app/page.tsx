@@ -27,21 +27,18 @@ export default function CoverPage() {
   return (
     <>
 
-      
-      <div className="bg-[url('/Images/bg3-img.png')] w-screen h-screen">
-        
-        {/* Main Container */}
-        <div className="flex flex-row gap-[25px] py-8 justify-center">
+              {/* Main Container */}
+
+      <main className="bg-[url('/Images/bg3-img.png')] w-screen min-h-screen overflow-hidden flex flex-row gap-3 justify-center lg:pt-5 md:pt-2">
 
 
           <LeftSection />
           <MiddleSection />
           <RightSection />
 
-        </div>
 
         <Taskbar />
-      </div>
+      </main>
     </>
   );
 }

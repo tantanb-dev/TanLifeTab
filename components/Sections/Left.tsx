@@ -47,9 +47,9 @@ export default function LeftSection() {
      
     return (
 
-        <div className="flex flex-col gap-[12px]">
+        <div className="flex flex-col gap-3 h-[90vh]">
 
-            {/*Container*/}
+            {/*Profile Container*/}
             <div className="h-[47vh] w-[250px] bg-[#BFD9FF] flex flex-col">
                 <TabHeader />
                 <ProfileBox />
@@ -95,23 +95,25 @@ export default function LeftSection() {
             </div>
 
 
-            {/*Container*/}
-            <div className="h-[19vh] w-[250px] bg-[#BFD9FF] overflow-hidden">
+            {/*Music Container*/}
+            <div className="h-40 w-62.5 bg-[#BFD9FF] overflow-hidden">
                 {/* Tab Header */}
-                <div className="h-[25px] bg-blue-400 flex flex-row m-1 items-center px-2 text-black border-1 border-blue-400 rounded-[2px] justify-between">
-                    <div className="flex flex-row gap-[5px]">
+                <div className="h-6.25 bg-blue-400 flex flex-row m-1 items-center px-2 text-black border border-blue-400 rounded-xs justify-between">
+                    <div className="flex flex-row gap-1.25">
                         <h3 className={`text-white font-semibold text-[10px] ${silkscreen.className}`}>Now Playing</h3>
                     </div>
                     <TabButtons />
                 </div>
 
-                <div className="h-[14.2vh] m-1 bg-[#032866] overflow-hidden">  
+                <div className="h-31 m-1 pt-3 bg-[#032866] overflow-hidden">  
                     <Player />
                 </div>
             </div>
 
-            {/* Container */}
-            <div className="h-[130px] w-[250px] bg-[#BFD9FF]">
+
+
+            {/* Visitor-Count Container */}
+            <div className="h-35 w-[250px] bg-[#BFD9FF]">
                 {/* Tab Header */}
                 <div className="w-[97%] h-[25px] bg-blue-400 flex flex-row mx-1 my-1 items-center px-2 text-black border-1 border-blue-400 rounded-[2px] justify-between">
                     <div className="flex flex-row gap-[5px]">

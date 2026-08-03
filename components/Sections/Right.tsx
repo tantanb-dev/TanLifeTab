@@ -160,9 +160,11 @@ export default function RightSection() {
     };
 
     return (
-        <div className="flex flex-col gap-[12px]">
-            {/* Container */}
-            <div className="h-[280px] w-[250px] bg-[#BFD9FF] flex flex-col">
+        <div className="flex flex-col gap-3 h-[90vh]">
+
+
+            {/* Links Container */}
+            <div className="h-70 w-62.5 bg-[#BFD9FF] flex flex-col">
                 {/* Tab Header */}
 
                 <div className="w-[97%] h-[25px] bg-blue-400 flex flex-row mx-1 my-1 items-center px-2 text-black border-1 border-blue-400 rounded-[2px] justify-between">
@@ -195,7 +197,7 @@ export default function RightSection() {
 
 
 
-            {/* Container */}
+            {/* Pet Container */}
             <div className="h-[215px] w-[250px] bg-[#BFD9FF]">
 
                 {/* Tab Header */}
@@ -285,10 +287,11 @@ export default function RightSection() {
 
 
 
-            {/* Container */}
-            <div className="h-[19vh] w-[250px] bg-[#BFD9FF]">
+            {/* Message Container */}
+            <div className="md:h-37 lg:h-43 w-62.5 bg-[#BFD9FF]">
+
                 {/* Tab Header */}
-                <div className="w-[97%] h-[25px] bg-blue-400 flex flex-row mx-1 my-1 items-center px-2 text-black border-1 border-blue-400 rounded-[2px] justify-between">
+                <div className="w-[97%] h-6.25 bg-blue-400 flex flex-row mx-1 my-1 items-center px-2 text-black border-1 border-blue-400 rounded-[2px] justify-between">
                     <div className="flex flex-row gap-[5px]">
                         <h3 className={`text-white font-semibold text-[10px] ${silkscreen.className}`}>Message of the day</h3>
                     </div>
