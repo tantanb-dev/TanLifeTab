@@ -1,16 +1,24 @@
 'use client'
+
+// React Library
 import { useState } from "react";
 import { useEffect, useRef } from "react";
 import Link from "next/link";
-import { ImWindows } from "react-icons/im";
-import { pixeloid } from "@/lib/fonts";
+
+// Icons
 import '@hackernoon/pixel-icon-library/fonts/iconfont.css';
+import { ImWindows } from "react-icons/im";
 import { HiMiniSpeakerWave } from "react-icons/hi2";
 import { HiMiniSpeakerXMark } from "react-icons/hi2";
 import { MdModeNight } from "react-icons/md";
 import { MdLightMode } from "react-icons/md";
+
+// Components
 import { text } from "stream/consumers";
 import TaskbarButtons from "@/components/Layout/TaskbarButtons";
+
+// Fonts
+import { pixeloid } from "@/lib/fonts";
 import { Pixelify_Sans } from "next/font/google";
 
 
