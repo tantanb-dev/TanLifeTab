@@ -61,7 +61,7 @@ const avatars = [
 export default function GuestbookSection() {
 
     // --------------------------------- State & Refs -----------------------------
-    
+
     // Form State
     const [name, setName] = useState("");
     const [message, setMessage] = useState("");
@@ -73,7 +73,7 @@ export default function GuestbookSection() {
 
 
     // --------------------------------- Sound Handling ---------------------------
-    
+
     // Plays the standard mouse click sound.
     const playClick = () => {
         if (!clickSound.current) return;
@@ -83,7 +83,7 @@ export default function GuestbookSection() {
 
 
     // --------------------------------- Event Handlers ---------------------------
-    
+
     // Handles form submission.
     const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
         e.preventDefault();
@@ -106,41 +106,42 @@ export default function GuestbookSection() {
         alert("Guestbook signed! Thank you! :)");
     };
 
-    // Handles the button click for sound.
+    // Handles the button click for sound. 
     const handleButtonClick = () => {
         playClick();
     };
 
 
     // --------------------------------- Main Render ------------------------------
-    
+
     return (
         <>
             {/* ------------------------------- GUESTBOOK SECTION ---------------------- */}
             <section id="Guestbook" className="w-full h-screen bg-[url('/Images/bg-img.png')] border-b-3 border-dashed border-blue-500 hidden md:block">
-                
-                <div className="flex flex-col gap-2 py-[5%] px-[8%]">
 
                     {/* Header */}
-                    <div className="flex flex-row items-center gap-2">
-                        <Image
-                            src="/Icons/Guestbook-img.png"
-                            alt="Profile"
-                            width={43}
-                            height={33}
-                            className="h-13.25 w-13.25 mx-[1%]"
-                        />
-                        <h3 className={`text-amber-700 text-5xl font-bold uppercase ${silkscreen.className}`}>
-                            Guestbook
-                        </h3>
+                    <div className="felx flex-col pt-15 mx-[8%] border-b-2 border-blue-300 w-[82vw]">
+                        <div className="flex flex-row items-center gap-2">
+                            <Image
+                                src="/Icons/Guestbook-img.png"
+                                alt="Profile"
+                                width={43}
+                                height={33}
+                                className="h-13.25 w-13.25 mx-[1%]"
+                            />
+                            <h3 className={`text-amber-700 text-5xl font-bold uppercase ${silkscreen.className}`}>
+                                Guestbook
+                            </h3>
+                        </div>
+                        <p className={`mx-8 mt-2 text-[#08023a] text-lg tracking-[0.2em] word-[0.5em] ${vt323.className}`}> Leave your mark here by signing the guestbook. </p>
                     </div>
 
-                    <div className="flex flex-row justify-between">
-                        
+                    <div className="flex flex-row justify-between py-[5%] px-[8%]">
+
                         {/* Messages Box */}
                         <div className="w-[50vw] h-[40vh] bg-[#a4c9fc] text-black shadow-[5px_5px_0px_0px_rgba(0,0,0,1)] shadow-[#5495f1] 
                         overflow-y-scroll [-ms-overflow-style:none] scrollbar-none [&::-webkit-scrollbar]:hidden border-2 border-[#4D7FC7] rounded-[5px] mt-[4%]">
-                            
+
                             <div className="border-l-2 border-l-[#4D7FC7] m-5">
                                 {comments.length === 0 ? (
                                     <p className={`text-center mt-10 ${vt323.className}`}>No messages yet. Be the first to sign!</p>
@@ -152,7 +153,7 @@ export default function GuestbookSection() {
                                                 alt={`${entry.name} avatar`}
                                                 width={50}
                                                 height={50}
-                                                className="w-12.5 h-12.5 p-1"
+                                                className="w-12.5 h-12.5 border-2 border-[#041f4b] object-cover rounded-3xl"
                                             />
 
                                             <div className={`w-150 px-2 border-b border-dashed border-[#4D7FC7] last:border-b-2 pb-2 text-[#092142] text-[17px] ${patrickHand.className}`}>
@@ -212,7 +213,7 @@ export default function GuestbookSection() {
                                             alt="Avatar"
                                             width={50}
                                             height={50}
-                                            className={`cursor-pointer h-10 w-10 border-b-2 ${selectedAvatar === avatar ? "border-b-[#efc909]" : "border-b-transparent"}`}
+                                            className={`cursor-pointer h-10 w-10 p-1 object-cover border-2 border-blue-400 rounded-3xl ${selectedAvatar === avatar ? "border-b-[#efc909]" : "border-b-transparent"}`}
                                             onClick={() => setSelectedAvatar(avatar)}
                                         />
                                     ))}
@@ -220,8 +221,8 @@ export default function GuestbookSection() {
 
                                 {/* Submit Button */}
                                 <div className="inline-block w-38.25 border-2 border-[#684b02] rounded-[3px] ml-[28%] mt-10">
-                                    <button 
-                                        type="submit" 
+                                    <button
+                                        type="submit"
                                         onClick={handleButtonClick}
                                         className="h-7.5 w-37.5 px-5 text-[#8f6806] text-[12px] font-semibold flex flex-row gap-1 items-center 
                                         border-2 border-[#f8e0a4] border-b-0 border-r-0 bg-[#E2B84B] cursor-pointer uppercase"
@@ -233,7 +234,6 @@ export default function GuestbookSection() {
 
                             </form>
                         </div>
-                    </div>
                 </div>
             </section>
             {/* ------------------------------------ End ----------------------------------- */}

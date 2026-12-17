@@ -15,6 +15,11 @@ import { Pixelify_Sans } from "next/font/google";
 
 import TaskbarButtons from "@/components/Layout/TaskbarButtons";
 
+interface TaskbarEndButtonsProps {
+    isDarkMode: boolean;
+    onThemeToggle: () => void;
+}
+
 
 // =======================================================
 // Fonts Configuration
@@ -26,15 +31,12 @@ const pixelify = Pixelify_Sans({
 });
 
 
-export default function Taskbar() {
+export default function Taskbar({ isDarkMode, onThemeToggle }: TaskbarEndButtonsProps) {
 
     // --------------------------------- State & Refs -----------------------------
     
     // Controls whether the speaker is muted.
     const [isMuteSpeaker, setIsMuteSpeaker] = useState(false);
-
-    // Controls whether the site is in dark mode.
-    const [isDarkMode, setIsDarkMode] = useState(false);
 
     // Reference to the taskbar click sound.
     const clickSound = useRef<HTMLAudioElement>(null);
@@ -65,10 +67,9 @@ export default function Taskbar() {
         window.dispatchEvent(new CustomEvent("music-mute-change", { detail: nextMuted }));
     };
 
-    // Toggles the dark mode state and plays click sound.
+    // Toggles the shared site theme and plays click sound.
     const handleModeSwitch = () => {
-        playClick();
-        setIsDarkMode(prev => !prev);
+        onThemeToggle();
     };
 
 

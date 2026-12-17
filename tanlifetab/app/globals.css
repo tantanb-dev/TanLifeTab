@@ -1,5 +1,15 @@
 @import "tailwindcss";
 
+/* ==============================  THEME TOKENS ============================== */
+@theme inline {
+  --font-sans: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  --font-mono: var(--font-geist-mono), monospace;
+  --font-body: var(--font-body), var(--font-sans);
+  --font-pixel: var(--font-pixelify), monospace;
+  --font-pixel-small: var(--font-tiny5), monospace;
+}
+
+/* ==============================  ROOT VARIABLES ============================== */
 :root {
   --background: #ffffff;
   --foreground: #171717;
@@ -13,60 +23,188 @@
   :root {
     --background: #0a0a0a;
     --foreground: #ededed;
-  --font-body: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-  --font-pixel: var(--font-pixelify);
-  --font-pixel-small: var(--font-tiny5);
-}
+    --font-mono: var(--font-geist-mono);
+    --font-pixel: var(--font-pixelify);
+    --font-pixel-small: var(--font-tiny5);
+  }
 }
 
+/* ==============================  LIGHT / BASE PALETTE ============================== */
+:root,
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
   font-family: var(--font-body);
+  color-scheme: light;
+
+  /* ------------------------------- surfaces & containers ------------------------------ */
+  --palette-bg: #89c2f7; /* Desktop/main viewport backdrop */
+  --grid-line: rgba(57, 126, 187, 0.427); /* 16px desktop grid lines */
+  --palette-bfd9ff: #bfd9ff; /* Profile, Music, Visitor, and AddressBar window surfaces */
+  --palette-102a43: #102a43; /* Profile avatar frame and welcome banner backing */
+  --palette-032866: #032866; /* Music player inner track/panel background */
+  --palette-021330: #021330; /* Visitor counter button background */
+
+  /* ------------------------------- borders & window chrome ------------------------------ */
+  --palette-blue-400: #3990fb; /* Avatar ring; Music/Visitor tab headers; window trim */
+  --palette-blue-200: #61a4f6ed; /* Taskbar surface and title-bar bevel highlight */
+  --palette-80b1fa: #80b1fa; /* Profile stats and status box borders */
+  --palette-blue-300: #93c5fd; /* Secondary soft-blue accent/border */
+
+  /* ------------------------------- text & status accents ------------------------------ */
+  --palette-0c3479: #0c3479; /* Profile labels/values; Visitor prompt and thank-you copy */
+  --palette-14469c: #14469c; /* Secondary navy text accent */
+  --palette-010c1e: #010c1e; /* Tab header base text; blog body text */
+  --color-profile-name: #f3b818; /* "TanTan B" profile heading */
+  --color-visitor-count: #e2b84b; /* Visitor counter digits ("1002334") */
+  --palette-blue-500: #3b82f6; /* HP hearts wrapper color */
+  --palette-yellow-300: #fde047; /* Filled HP hearts (3 hearts) */
+  --palette-green-400: #4ade80; /* "● Online" status indicator */
+  --palette-white: #ffffff; /* Empty HP heart; "Now Playing" & "Visitors" labels */
+  --palette-black: #000000; /* High-contrast base ink */
+  --palette-172D59: #172D59; /* Writing popup Header Text */
+
+  /* ------------------------------- light window shadow ------------------------------ */
+  --palette-gray-600: #4a5565; /* Light-mode directional drop-shadow tint */
+  --window-shadow: -4px 4px 6px -1px var(--palette-gray-600),
+    -2px 2px 4px -2px var(--palette-gray-600);
 }
 
+:root[data-theme="light"],
+body[data-theme="light"] {
+  color-scheme: light;
+}
 
+/* ==============================  DARK PALETTE ============================== */
+:root[data-theme="dark"],
+body[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* ------------------------------- surfaces & containers ------------------------------ */
+  --palette-020d21: #020d21; /* Dark desktop/main viewport backdrop */
+  --grid-line: rgba(57, 126, 187, 0.18); /* Subtle dark-mode desktop grid lines */
+  --palette-021330: #021330; /* Dark card/window surface (replaces #bfd9ff) */
+  --palette-011629: #011629; /* Dark profile avatar & welcome banner backing */
+  --palette-04122a: #04122a; /* Dark music player inner panel */
+
+  /* ------------------------------- borders & window chrome ------------------------------ */
+  --palette-081122: #081122; /* Dark tab/section header background */
+  --palette-091734: #091734; /* Dark taskbar & title-bar bevel surface */
+  --palette-084497: #084497; /* Secondary royal-blue window/accent border */
+
+  /* ------------------------------- text & status accents ------------------------------ */
+  --palette-a6d9f2: #a6d9f2; /* Primary dark-mode body/label text */
+  --palette-e1edf5: #e1edf5; /* High-contrast frost text accent */
+  --palette-6e88fa: #6e88fa; /* Dark-mode replacement for #010c1e text */
+
+  /* ------------------------------- dark token aliases ------------------------------ */
+  --palette-bg: var(--palette-020d21);
+  --palette-bfd9ff: var(--palette-021330);
+  --palette-102a43: var(--palette-011629);
+  --palette-032866: var(--palette-04122a);
+  --palette-blue-400: var(--palette-081122);
+  --palette-blue-200: var(--palette-091734);
+  --palette-blue-300: var(--palette-021330); /* Fixed triple-dash typo */
+  --palette-0c3479: var(--palette-a6d9f2);
+  --palette-14469c: var(--palette-e1edf5);
+  --palette-010c1e: var(--palette-6e88fa);
+  --palette-172D59: var(--palette-6e88fa);
+
+  /* ------------------------------- dark window glow shadow ------------------------------ */
+  --palette-155dfc: #155dfc; /* Royal-blue glow base for dark windows */
+  --palette-gray-600: var(--palette-155dfc);
+  --window-shadow: -4px 4px 6px -1px var(--palette-gray-600),
+    -2px 2px 4px -2px var(--palette-gray-600),
+    -3px 3px 6px -2px rgba(21, 93, 252, 0.25),
+    -2px 3px 4px -3px rgba(84, 149, 241, 0.16);
+}
+
+/* ==============================  BACKGROUND UTILITIES ============================== */
+.bg-grid {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 16px 16px;
+  background-position: top left;
+}
+
+/* ==============================  SCROLLBAR UTILITIES ============================== */
 @layer utilities {
-  /* Scrollbar width */
   .scrollbar-custom::-webkit-scrollbar {
     width: 16px;
   }
 
-  /* Track */
   .scrollbar-custom::-webkit-scrollbar-track {
     background: #054773;
   }
 
-  /* Thumb */
   .scrollbar-custom::-webkit-scrollbar-thumb {
-    background: #4D7FC7;
+    background: #4d7fc7;
     border: 2px solid #054773;
   }
 
-  /* Scrollbar buttons */
   .scrollbar-custom::-webkit-scrollbar-button {
     display: block;
     height: 16px;
-    background: #4D7FC7;
-    border: 2px solid #BFD9FF;
+    background: #4d7fc7;
+    border: 2px solid #bfd9ff;
   }
 
   .scrollbar-custom::-webkit-scrollbar-button:hover {
-    background: #5A8ED9;
+    background: #5a8ed9;
   }
+}
 
-
-
-@keyframes moonGlow {
+/* ==============================  WINDOW GLOW ANIMATION ============================== */
+/*
+box-shadow: [x-offset] [y-offset] [blur-radius] [spread-radius] [color];
+Direction (left / bottom): Negative x pushes left; positive y pushes down.
+Blur / size: Higher blur widens the glow; lower blur sharpens it.
+Spread / reach: Negative spread pulls the glow back from top/right edges.
+*/
+@keyframes windowSurge {
   0%,
   100% {
-    filter: drop-shadow(0 0 3px #FFD66B);
+    box-shadow: -4px 4px 6px -1px var(--palette-gray-600),
+      -2px 2px 4px -2px var(--palette-gray-600),
+      -3px 3px 6px -2px rgba(21, 93, 252, 0.25),
+      -2px 3px 4px -3px rgba(84, 149, 241, 0.16);
   }
 
   50% {
-    filter: drop-shadow(0 0 8px #FFD66B);
+    box-shadow: -4px 4px 6px -1px var(--palette-gray-600),
+      -2px 2px 4px -2px var(--palette-gray-600),
+      -5px 5px 10px -2px rgba(21, 93, 252, 0.45),
+      -3px 4px 6px -3px rgba(84, 149, 241, 0.28);
+  }
+}
+
+.window-glow {
+  box-shadow: var(--window-shadow);
+}
+
+:root[data-theme="dark"] .window-glow,
+body[data-theme="dark"] .window-glow {
+  animation: windowSurge 4.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-theme="dark"] .window-glow,
+  body[data-theme="dark"] .window-glow {
+    animation: none;
+  }
+}
+
+/* ==============================  DECORATIVE & MOTION ANIMATIONS ============================== */
+/* ------------------------------- moon & stars ------------------------------ */
+@keyframes moonGlow {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 3px #ffd66b);
+  }
+
+  50% {
+    filter: drop-shadow(0 0 8px #ffd66b);
   }
 }
 
@@ -74,17 +212,16 @@ body {
   animation: moonGlow 3s ease-in-out infinite;
 }
 
-
-
 @keyframes twinkle {
-  0%, 100% {
+  0%,
+  100% {
     opacity: 0.1;
     transform: scale(0.1);
   }
 
   50% {
     opacity: 1;
-    transform: scale(1.0);
+    transform: scale(1);
   }
 }
 
@@ -93,39 +230,10 @@ body {
   animation: twinkle 3.5s ease-in-out infinite;
 }
 
-
-
-@keyframes twinkle {
+/* ------------------------------- pet & float motion ------------------------------ */
+@keyframes catBounce {
   0%,
   100% {
-    filter: drop-shadow(0 0 3px #FFD66B);
-  }
-
-   0%,
-  100% {
-    opacity: 0.5;
-    transform: scale();
-  }
-
-  50% {
-    filter: drop-shadow(0 0 8px #FFD66B);
-  }
-
-    50% {
-    opacity: 1;
-    transform: scale(0.5);
-  }
-}
-
-.stars {
-    display: inline-block;
-  animation: twinkle 2.5s ease-in-out infinite;
-}
-
-
-
-@keyframes catBounce {
-  0%, 100% {
     transform: rotate(0deg);
   }
 
@@ -140,7 +248,37 @@ body {
   transform-origin: center bottom;
 }
 
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
 
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.animate-float {
+  animation: float 2s ease-in-out infinite;
+}
+
+@keyframes slide {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.animate-slide {
+  animation: slide 2s ease-in-out infinite;
+}
+
+/* ------------------------------- music equalizer ------------------------------ */
 .equalizer {
   display: flex;
   align-items: flex-end;
@@ -152,68 +290,24 @@ body {
 .equalizer span {
   width: 4px;
   height: 5px;
-  background: #F2C14E; /* Gold */
+  background: #f2c14e;
   animation: equalizer 1s ease-in-out infinite;
 }
-
 
 .equalizer.paused span {
   animation-play-state: paused;
   height: 5px;
 }
 
-/* Give each bar a different timing */
-.equalizer span:nth-child(1) {
-  animation-delay: 0s;
-}
-
-.equalizer span:nth-child(2) {
-  animation-delay: 0.2s;
-}
-
-.equalizer span:nth-child(3) {
-  animation-delay: 0.4s;
-}
-
-.equalizer span:nth-child(4) {
-  animation-delay: 0.1s;
-}
-
-.equalizer span:nth-child(5) {
-  animation-delay: 0.3s;
-}
-
-
-@keyframes float {
-  0%, 100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-8px); /* Moves up 8px */
-  }
-}
-
-.animate-float {
-  animation: float 2s ease-in-out infinite;
-}
-
-
-@keyframes slide {
-  0%, 100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-8px); /* Moves up 8px */  }
-}
-
-.animate-slide {
-  animation: slide 2s ease-in-out infinite;
-}
-
-
+.equalizer span:nth-child(1) { animation-delay: 0s; }
+.equalizer span:nth-child(2) { animation-delay: 0.2s; }
+.equalizer span:nth-child(3) { animation-delay: 0.4s; }
+.equalizer span:nth-child(4) { animation-delay: 0.1s; }
+.equalizer span:nth-child(5) { animation-delay: 0.3s; }
 
 @keyframes equalizer {
-  0%, 100% {
+  0%,
+  100% {
     height: 6px;
   }
 
@@ -230,7 +324,8 @@ body {
   }
 }
 
-span title{
+/* ------------------------------- marquee & misc ------------------------------ */
+span title {
   font-size: 11px;
   color: #054773;
 }
@@ -239,21 +334,15 @@ span title{
   from {
     transform: translateX(100%);
   }
+
   to {
     transform: translateX(-100%);
   }
 }
 
 .marquee {
-  display: inline-block;
-  animation: marquee 15s linear infinite;
-  display: flex;
-  display: flex-row;
+  display: inline-flex;
+  flex-direction: row;
   gap: 10px;
+  animation: marquee 15s linear infinite;
 }
-
-}
-
-
-
-

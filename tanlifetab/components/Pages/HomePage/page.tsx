@@ -89,10 +89,9 @@ export default function HomeSection() {
                     <Image
                         src="/Images/desk-imgg.png"
                         alt="retro-desk-setup"
-                        width={700} /* Adjusted for better performance */
-                        height={600}
+                        width={900} /* Adjusted for better performance */
+                        height={700}
                         sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                        className="rounded-lg shadow-xl"
                     />
                 </div>
 

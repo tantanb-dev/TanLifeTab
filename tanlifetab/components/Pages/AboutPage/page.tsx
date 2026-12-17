@@ -61,9 +61,8 @@ export default function AboutSection() {
 
     return (
         <>
-
-            {/* ------------------------------ ABOUT SECTION ----------------------------- */}
-            <section id="About" className="w-full h-screen bg-[url('/Images/bg-img.png')] border-b-3 border-dashed border-blue-500 overflow-hidden hidden md:block">
+                {/* ============================== ABOUT SECTION  ============================= */}
+           <section id="About" className="w-full h-screen bg-[url('/Images/bg-img.png')] border-b-3 border-dashed border-blue-500 overflow-hidden hidden md:block">
 
                 {/* Header */}
                 <div className="felx flex-col pt-15 mx-[8%] border-b-2 border-blue-300 w-[82vw]">
@@ -101,7 +100,7 @@ export default function AboutSection() {
                         {/* Profile Image */}
                         <div className="h-87.5 bg-[#102A43] border-3 border-t-0 rounded-xs border-blue-400 overflow-hidden relative mx-1 mb-1">
                             <Image
-                                src="/tanlifetab-profile.png"
+                                src="/Images/tanlifetab-profile.png"
                                 alt="Profile"
                                 fill
                                 sizes="240px"
@@ -189,9 +188,9 @@ export default function AboutSection() {
                             <Image
                                 src="/Images/radio.png"
                                 alt="connect"
-                                width={500}
-                                height={600}
-                                className="ml-20 -mt-5"
+                                width={100}
+                                height={100}
+                                className="ml-50"
                             />
                         </div>
                     </div>

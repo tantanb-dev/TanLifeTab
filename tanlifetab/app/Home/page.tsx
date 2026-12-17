@@ -66,10 +66,6 @@ export default function Home() {
     }
 
     {/* -------------------------------- Handlers -------------------------------- */}
-    const handleClick = () => {
-        playClick()
-    }
-
     // Opens and closes the Taskbar.
     const handleStartClick = () => {
         playClick();
